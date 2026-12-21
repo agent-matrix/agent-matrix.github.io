@@ -1,0 +1,21 @@
+name: Chat widget
+on:
+  pull_request:
+    paths: ['docs/**', 'tests/widget.py', '.github/workflows/widget.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8000 --bind 127.0.0.1 --directory docs &
+          python tests/widget.py
