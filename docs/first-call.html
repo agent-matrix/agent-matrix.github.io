@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a06">
+  <title>One local MCP call · Agent-Matrix</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#e4faeb; background:#050a06; font:1rem/1.65 system-ui,sans-serif; overflow-wrap:anywhere }
+    main { width:min(100%,45rem); padding:1.5rem clamp(1rem,4vw,2rem) 4rem; margin:auto }
+    nav, .label, code, button { font-family:ui-monospace,monospace }
+    nav { padding-bottom:1.2rem; border-bottom:1px solid #264031 }
+    h1 { font-size:clamp(2rem,7vw,3.8rem); line-height:1.08; letter-spacing:-.04em; margin:.4em 0 }
+    h2 { font-size:1.3rem; line-height:1.35; margin:2em 0 .4em }
+    .label { color:#78edaa; margin-top:2rem }
+    p,li { color:#c0d7c8 }
+    ul { padding-left:1.3rem }
+    a { color:#77f5be; text-underline-offset:.2em }
+    section { padding:1rem; border-radius:.8rem; background:#0b1b10; border:1px solid #254b32 }
+    code { color:#a0f7b3; font-size:.95em }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 1rem }
+    button { color:#08190c; background:#89f9a4; padding:.7rem 1rem; min-height:44px;
+      border:0; border-radius:.45rem; font-size:1rem; cursor:pointer; max-width:100% }
+    :focus-visible { outline:3px solid #e1fc92; outline-offset:4px }
+    #feedback { margin:0; color:#c0d7c8 }
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html#workflow">← Back to Workflow</a></nav>
+  <p class="label">Local example · stdio</p>
+  <h1>One call to hello</h1>
+  <p>Check how Matrix finds a server, installs it in a temporary home and calls it once.
+    The local registry lists <code>io.github.ruslanmv/hello-mcp@0.1.0</code> as untested.</p>
+  <p><strong>Public result · Unavailable</strong><br>
+    No public observation date or verified catalog listing is available for this example.</p>
+
+  <h2>1. Prepare the review builds</h2>
+  <p>Use an isolated Linux environment with user and network namespaces, Python 3.11 or 3.12,
+    MCP 1.12.4 and Pydantic 2.13.5. The commands require the linked review builds.
+    Use a separate checkout for the server.</p>
+  <ul>
+    <li><a href="https://github.com/agent-matrix/matrix-cli/blob/7ae8de6bb24d08b9be28788f258db683898d89d0/docs/first-call.md">CLI first-call instructions</a></li>
+    <li><a href="https://github.com/agent-matrix/matrix-python-sdk/tree/e540f0ed46ef1591b286fc5efc2cda85f81737b1">Matching SDK checkout</a></li>
+    <li><a href="https://github.com/ruslanmv/hello-mcp/tree/28c4056f5d7e9f6f38e5289cdd933419ce76cd00">Hello calibration checkout</a></li>
+  </ul>
+  <p>Source revision <code>c80b16a581ae8f4114bbc55850c64e7faef2600f</code></p>
+
+  <h2>2. Review and run</h2>
+  <p>Set <code>MATRIX_HELLO_ROOT</code> to the absolute path of the calibration checkout.
+    The first command prompts before installing. Decline to preview only.
+    After checking the release and digest, run the second command to confirm one isolated call.</p>
+  <section aria-label="Local commands">
+    <pre><code>matrix first-call --checkout "$MATRIX_HELLO_ROOT"</code></pre>
+    <button hidden type="button">Copy preview</button>
+    <pre style="margin-top:1.5rem"><code>matrix first-call --checkout "$MATRIX_HELLO_ROOT" --yes --probe --json</code></pre>
+    <button hidden type="button">Copy probe</button>
+    <p id="feedback" role="status"></p>
+  </section>
+  <p><a href="#troubleshooting">Troubleshooting</a></p>
+
+  <h2>3. Check the result and cleanup</h2>
+  <p>Illustrative output only. A successful local rehearsal reports <code>install = installed</code>,
+    <code>probe = passed</code>, <code>calls = 1</code> and <code>uninstall = removed</code>.
+    The fixture expects <code>Hello, stdio World!</code> and keeps <code>publication_eligible = false</code>.</p>
+  <p>The CLI removes its temporary <code>lm-hello</code> alias and directory, including after a failed probe.
+    Confirm removal in your own result. Leave your existing aliases and project directories alone.</p>
+
+  <h2 id="troubleshooting" tabindex="-1">Troubleshooting</h2>
+  <p>If the SDK is missing or the release differs, check the pinned builds above. If isolation is
+    unavailable, stop and use a supported environment. Keep the namespace checks enabled.
+    <a href="https://github.com/ruslanmv/hello-mcp/blob/28c4056f5d7e9f6f38e5289cdd933419ce76cd00/docs/hello-calibration.md">Read the calibration guide</a>.</p>
+</main>
+<script>
+  if (navigator.clipboard && window.isSecureContext) {
+    for (const button of document.querySelectorAll('button')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const status = document.getElementById('feedback');
+        try {
+          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+          status.textContent = 'Command copied.';
+        } catch {
+          status.textContent = 'Select and copy the command above.';
+        }
+      });
+    }
+  }
+</script>
+</body>
+</html>
